@@ -77,13 +77,10 @@
   }
 
   &__input:checked + &__track {
-    border-color: var(
-      --rush-switch-checked-track-border-color,
-      var(--rush-color-primary-orange, #fd8901)
-    );
+    border-color: var(--rush-switch-checked-track-border-color, var(--rush-color-primary, #f28c28));
     background-color: var(
       --rush-switch-checked-track-background,
-      var(--rush-switch-track-background, #1c1f27)
+      var(--rush-color-primary, #f28c28)
     );
   }
 
@@ -91,15 +88,15 @@
     left: calc(100% - var(--rush-switch-thumb-offset, 0.25rem));
     background-color: var(
       --rush-switch-checked-thumb-background,
-      var(--rush-color-primary-orange, #fd8901)
+      var(--rush-color-primary-foreground, #17120a)
     );
     transform: translate(-100%, -50%);
   }
 
   &[data-always-active='true'] &__thumb {
     background-color: var(
-      --rush-switch-checked-thumb-background,
-      var(--rush-color-primary-orange, #fd8901)
+      --rush-switch-active-thumb-background,
+      var(--rush-color-primary, #f28c28)
     );
   }
 
@@ -108,7 +105,7 @@
   }
 
   &:hover:not([data-disabled='true']) &__track {
-    border-color: var(--rush-switch-hover-border-color, var(--rush-color-primary-orange, #fd8901));
+    border-color: var(--rush-switch-hover-border-color, var(--rush-color-brand-text, #b45309));
   }
 
   &[data-disabled='true'] {

@@ -9,46 +9,52 @@
   /*
    * Core surfaces and text
    */
-  --rush-color-background: oklch(100% 0 0deg);
-  --rush-color-foreground: oklch(14.5% 0 0deg);
-  --rush-color-card: oklch(100% 0 0deg);
-  --rush-color-card-foreground: oklch(14.5% 0 0deg);
-  --rush-color-popover: oklch(100% 0 0deg);
-  --rush-color-popover-foreground: oklch(14.5% 0 0deg);
+  --rush-color-background: #f7f8fa;
+  --rush-color-foreground: #191b20;
+  --rush-color-card: #fff;
+  --rush-color-card-foreground: #191b20;
+  --rush-color-popover: #fff;
+  --rush-color-popover-foreground: #191b20;
+  --rush-color-surface-raised: #f1f3f5;
 
   /*
    * Brand and semantic colors
    */
-  --rush-color-primary: oklch(20.5% 0 0deg);
-  --rush-color-primary-foreground: oklch(98.5% 0 0deg);
-  --rush-color-primary-hover: oklch(30% 0 0deg);
-  --rush-color-primary-orange: #fd8901;
-  --rush-color-primary-orange-foreground: #fff;
-  --rush-color-primary-yellow: #fbad00;
-  --rush-color-primary-yellow-foreground: #0f1013;
-  --rush-color-primary-gradient: linear-gradient(
-    180deg,
-    var(--rush-color-primary-orange) 0%,
-    var(--rush-color-primary-yellow) 100%
-  );
-  --rush-color-primary-gradient-hover: linear-gradient(
-    180deg,
-    rgb(253 137 1 / 50%) 0%,
-    rgb(251 173 0 / 50%) 100%
-  );
-  --rush-primary-disabled-opacity: 0.3;
-  --rush-button-secondary-background: linear-gradient(
-    90deg,
-    rgb(253 137 1 / 30%) 0%,
-    rgb(253 137 1 / 10%) 100%
-  );
-  --rush-color-secondary: oklch(97% 0 0deg);
-  --rush-color-secondary-foreground: oklch(20.5% 0 0deg);
-  --rush-color-secondary-hover: #e2e8f0;
-  --rush-color-muted: oklch(97% 0 0deg);
-  --rush-color-muted-foreground: oklch(55.6% 0 0deg);
-  --rush-color-accent: oklch(97% 0 0deg);
-  --rush-color-accent-foreground: oklch(20.5% 0 0deg);
+  --rush-color-brand: #f28c28;
+  --rush-color-brand-hover: #e77b12;
+  --rush-color-brand-active: #d96c08;
+  --rush-color-on-brand: #17120a;
+  --rush-color-brand-text: #b45309;
+  --rush-color-brand-text-hover: #8f3f07;
+  --rush-color-brand-soft: #fff3e4;
+  --rush-color-brand-soft-hover: #ffe5c2;
+  --rush-color-primary: var(--rush-color-brand);
+  --rush-color-primary-foreground: var(--rush-color-on-brand);
+  --rush-color-primary-hover: var(--rush-color-brand-hover);
+  --rush-color-primary-active: var(--rush-color-brand-active);
+
+  /*
+   * Backwards-compatible aliases. New components should use
+   * the semantic brand and primary tokens above.
+   */
+  --rush-color-primary-orange: var(--rush-color-brand);
+  --rush-color-primary-orange-foreground: var(--rush-color-on-brand);
+  --rush-color-primary-yellow: var(--rush-color-brand);
+  --rush-color-primary-yellow-foreground: var(--rush-color-on-brand);
+  --rush-color-primary-gradient: var(--rush-color-primary);
+  --rush-color-primary-gradient-hover: var(--rush-color-primary-hover);
+  --rush-primary-disabled-opacity: 1;
+  --rush-button-secondary-background: var(--rush-color-secondary);
+  --rush-color-secondary: #f1f3f5;
+  --rush-color-secondary-foreground: #272a31;
+  --rush-color-secondary-hover: #e3e6ea;
+  --rush-color-muted: #f1f3f5;
+  --rush-color-muted-foreground: #667085;
+  --rush-color-accent: #eceff3;
+  --rush-color-accent-foreground: #191b20;
+  --rush-color-disabled-background: #eceff3;
+  --rush-color-disabled-foreground: #7c8491;
+  --rush-color-disabled-border: #dde1e7;
   --rush-color-destructive: oklch(57.7% 0.245 27.325deg);
   --rush-color-destructive-foreground: #fff;
   --rush-color-destructive-hover: #b91c1c;
@@ -58,9 +64,10 @@
   /*
    * Interactive and structural colors
    */
-  --rush-color-border: oklch(92.2% 0 0deg);
-  --rush-color-input: oklch(92.2% 0 0deg);
-  --rush-color-focus: oklch(62.3% 0.214 259.815deg);
+  --rush-color-border: #dde1e7;
+  --rush-color-input: #dde1e7;
+  --rush-color-focus: var(--rush-color-brand);
+  --rush-color-ring: var(--rush-color-focus);
   --rush-color-info: #3b82f6;
   --rush-color-info-soft: #eff6ff;
   --rush-color-info-strong: #1d4ed8;
@@ -167,10 +174,10 @@
    * Table
    */
   --rush-color-table: #fff;
-  --rush-color-table-foreground: #606266;
-  --rush-color-table-border: #ebeef5;
-  --rush-color-table-striped: #fafafa;
-  --rush-color-table-hover: #f5f7fa;
+  --rush-color-table-foreground: #3b3f47;
+  --rush-color-table-border: #dde1e7;
+  --rush-color-table-striped: #f7f8fa;
+  --rush-color-table-hover: #eceff3;
   --rush-table-background: var(--rush-color-card);
   --rush-table-foreground: var(--rush-color-card-foreground);
   --rush-table-border-color: var(--rush-color-border);
@@ -194,9 +201,9 @@
    * Progress
    */
   --rush-progress-track-background: var(--rush-color-muted);
-  --rush-progress-fill-background: var(--rush-color-primary-yellow);
-  --rush-progress-value-foreground: #935300;
-  --rush-progress-highlight-color: rgb(255 255 255 / 33%);
+  --rush-progress-fill-background: var(--rush-color-primary);
+  --rush-progress-value-foreground: var(--rush-color-primary-foreground);
+  --rush-progress-highlight-color: transparent;
   --rush-skeleton-animation-duration: 1.5s;
   --rush-skeleton-highlight: rgb(255 255 255 / 45%);
 
@@ -208,12 +215,12 @@
   --rush-switch-thumb-size: 0.75rem;
   --rush-switch-thumb-offset: 0.25rem;
   --rush-switch-border-radius: 9999px;
-  --rush-switch-shadow-color: #0f1013;
-  --rush-switch-track-background: #1c1f27;
-  --rush-switch-track-border-color: #1c1f27;
-  --rush-switch-thumb-background: #8f98b3;
-  --rush-switch-checked-thumb-background: var(--rush-color-primary-orange);
-  --rush-switch-disabled-thumb-background: #1f222a;
+  --rush-switch-shadow-color: rgb(15 16 19 / 18%);
+  --rush-switch-track-background: #e3e6ea;
+  --rush-switch-track-border-color: #d3d8df;
+  --rush-switch-thumb-background: #fff;
+  --rush-switch-checked-thumb-background: var(--rush-color-primary-foreground);
+  --rush-switch-disabled-thumb-background: var(--rush-color-disabled-foreground);
   --rush-switch-transition-duration: 300ms;
 
   /*
@@ -228,29 +235,50 @@
 .dark,
 [data-rush-theme='dark'] {
   --rush-color-background: #0f1013;
-  --rush-color-foreground: oklch(98.5% 0 0deg);
-  --rush-color-card: #14161b;
-  --rush-color-card-foreground: oklch(98.5% 0 0deg);
-  --rush-color-popover: oklch(14.5% 0 0deg);
-  --rush-color-popover-foreground: oklch(98.5% 0 0deg);
-  --rush-color-primary: oklch(98.5% 0 0deg);
-  --rush-color-primary-foreground: oklch(20.5% 0 0deg);
-  --rush-color-primary-hover: oklch(87% 0 0deg);
-  --rush-color-secondary: oklch(26.9% 0 0deg);
-  --rush-color-secondary-foreground: oklch(98.5% 0 0deg);
-  --rush-color-secondary-hover: oklch(35% 0 0deg);
-  --rush-color-muted: oklch(26.9% 0 0deg);
-  --rush-color-muted-foreground: oklch(70.8% 0 0deg);
-  --rush-color-accent: oklch(26.9% 0 0deg);
-  --rush-color-accent-foreground: oklch(98.5% 0 0deg);
+  --rush-color-foreground: #f5f6f7;
+  --rush-color-card: #16181d;
+  --rush-color-card-foreground: #f5f6f7;
+  --rush-color-popover: #1d2027;
+  --rush-color-popover-foreground: #f5f6f7;
+  --rush-color-surface-raised: #1d2027;
+  --rush-color-brand: #ff9a2e;
+  --rush-color-brand-hover: #ffaa4d;
+  --rush-color-brand-active: #e77b12;
+  --rush-color-on-brand: #17120a;
+  --rush-color-brand-text: #ffb45a;
+  --rush-color-brand-text-hover: #ffd09b;
+  --rush-color-brand-soft: #2b1d0f;
+  --rush-color-brand-soft-hover: #3a2714;
+  --rush-color-primary: var(--rush-color-brand);
+  --rush-color-primary-foreground: var(--rush-color-on-brand);
+  --rush-color-primary-hover: var(--rush-color-brand-hover);
+  --rush-color-primary-active: var(--rush-color-brand-active);
+  --rush-color-primary-orange: var(--rush-color-brand);
+  --rush-color-primary-orange-foreground: var(--rush-color-on-brand);
+  --rush-color-primary-yellow: var(--rush-color-brand);
+  --rush-color-primary-yellow-foreground: var(--rush-color-on-brand);
+  --rush-color-primary-gradient: var(--rush-color-primary);
+  --rush-color-primary-gradient-hover: var(--rush-color-primary-hover);
+  --rush-color-secondary: #20232a;
+  --rush-color-secondary-foreground: #f5f6f7;
+  --rush-color-secondary-hover: #2a2e37;
+  --rush-button-secondary-background: var(--rush-color-secondary);
+  --rush-color-muted: #20232a;
+  --rush-color-muted-foreground: #a6adba;
+  --rush-color-accent: #252932;
+  --rush-color-accent-foreground: #f5f6f7;
+  --rush-color-disabled-background: #20232a;
+  --rush-color-disabled-foreground: #737a86;
+  --rush-color-disabled-border: #303540;
   --rush-color-destructive: oklch(39.6% 0.141 25.723deg);
   --rush-color-destructive-foreground: oklch(98.5% 0 0deg);
   --rush-color-destructive-hover: oklch(57.7% 0.245 27.325deg);
   --rush-color-success: oklch(72.3% 0.219 149.579deg);
   --rush-color-success-foreground: #0f1013;
-  --rush-color-border: oklch(26.9% 0 0deg);
-  --rush-color-input: oklch(26.9% 0 0deg);
-  --rush-color-focus: oklch(62.3% 0.214 259.815deg);
+  --rush-color-border: #303540;
+  --rush-color-input: #303540;
+  --rush-color-focus: var(--rush-color-brand-text);
+  --rush-color-ring: var(--rush-color-focus);
   --rush-color-info-soft: #172554;
   --rush-color-info-strong: #bfdbfe;
   --rush-color-info-border: #1e40af;
@@ -266,17 +294,18 @@
   --rush-color-notice-soft: #3b0764;
   --rush-color-notice-strong: #e9d5ff;
   --rush-color-notice-border: #7e22ce;
-  --rush-color-table: #1c1f27;
-  --rush-color-table-foreground: #f4f4f4;
-  --rush-color-table-border: #21252d;
+  --rush-color-table: #16181d;
+  --rush-color-table-foreground: #f5f6f7;
+  --rush-color-table-border: #303540;
   --rush-color-table-striped: #191c22;
-  --rush-color-table-hover: #21252d;
+  --rush-color-table-hover: #252932;
   --rush-progress-track-background: var(--rush-color-muted);
-  --rush-progress-fill-background: var(--rush-color-primary-yellow);
-  --rush-progress-value-foreground: #935300;
-  --rush-progress-highlight-color: rgb(255 255 255 / 33%);
-  --rush-switch-track-background: #1c1f27;
-  --rush-switch-track-border-color: #21252d;
-  --rush-switch-thumb-background: #8f98b3;
-  --rush-switch-disabled-thumb-background: #1f222a;
+  --rush-progress-fill-background: var(--rush-color-primary);
+  --rush-progress-value-foreground: var(--rush-color-primary-foreground);
+  --rush-progress-highlight-color: transparent;
+  --rush-switch-shadow-color: rgb(0 0 0 / 45%);
+  --rush-switch-track-background: #252932;
+  --rush-switch-track-border-color: #343a46;
+  --rush-switch-thumb-background: #a6adba;
+  --rush-switch-disabled-thumb-background: #4b515c;
 }
