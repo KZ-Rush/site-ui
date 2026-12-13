@@ -1,7 +1,7 @@
 @use '../../styles/mixins';
 
 .rush-link {
-  color: var(--rush-link-foreground, var(--rush-color-brand-text, #b45309));
+  color: var(--rush-link-foreground, var(--rush-color-brand-text, #b83200));
   font: inherit;
   font-weight: var(--rush-link-font-weight, 400);
   text-decoration: none;
@@ -10,7 +10,7 @@
     var(--rush-transition-timing, ease-in-out);
 
   &:hover:not([data-disabled='true']) {
-    color: var(--rush-link-hover-foreground, var(--rush-color-brand-text-hover, #8f3f07));
+    color: var(--rush-link-hover-foreground, var(--rush-color-brand-text-hover, #922800));
   }
 
   &[data-disabled='true'] {
