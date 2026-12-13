@@ -41,7 +41,7 @@
         bottom: -1px;
         left: 0;
         height: 2px;
-        background-color: var(--rush-tabs-indicator-color, currentColor);
+        background-color: var(--rush-tabs-indicator-color, var(--rush-color-primary, #f28c28));
         content: '';
       }
     }

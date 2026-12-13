@@ -3,8 +3,8 @@
 .rush-checkbox {
   --rush-checkbox-foreground: var(--rush-color-foreground);
   --rush-checkbox-icon-color: var(--rush-color-muted-foreground);
-  --rush-checkbox-icon-checked-color: var(--rush-color-primary-orange);
-  --rush-checkbox-icon-hover-color: var(--rush-color-primary-orange);
+  --rush-checkbox-icon-checked-color: var(--rush-color-primary);
+  --rush-checkbox-icon-hover-color: var(--rush-color-brand-text);
 
   display: inline-flex;
   align-items: flex-start;

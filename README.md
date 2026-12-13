@@ -357,6 +357,32 @@ Import the package stylesheet once in your app entrypoint:
 import '@kz-rush/site-ui/styles.css';
 ```
 
+The color system uses semantic CSS custom properties. Override the brand tokens in your
+application rather than targeting individual components:
+
+```css
+:root {
+  --rush-color-brand: #f28c28;
+  --rush-color-brand-hover: #e77b12;
+  --rush-color-brand-active: #d96c08;
+  --rush-color-on-brand: #17120a;
+  --rush-color-brand-text: #b45309;
+  --rush-color-brand-text-hover: #8f3f07;
+}
+
+[data-rush-theme='dark'] {
+  --rush-color-brand: #ff9a2e;
+  --rush-color-brand-hover: #ffaa4d;
+  --rush-color-brand-active: #e77b12;
+  --rush-color-brand-text: #ffb45a;
+  --rush-color-brand-text-hover: #ffd09b;
+}
+```
+
+`--rush-color-primary` and its foreground, hover, and active tokens are aliases of these
+brand values. The older orange, yellow, and gradient variables remain as compatibility aliases,
+but new integrations should use the semantic tokens above.
+
 ## Development
 
 ### Scripts

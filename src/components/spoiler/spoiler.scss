@@ -71,12 +71,15 @@
       justify-content: flex-start;
       gap: var(--rush-spoiler-link-gap, 0.375rem);
       padding: 0;
-      color: var(--rush-spoiler-link-foreground, var(--rush-color-primary-orange, #fd8901));
+      color: var(--rush-spoiler-link-foreground, var(--rush-color-brand-text, #b45309));
       font-weight: var(--rush-spoiler-link-font-weight, 400);
 
       &:hover {
         background: transparent;
-        color: var(--rush-spoiler-link-hover-foreground, var(--rush-color-primary-yellow, #fbad00));
+        color: var(
+          --rush-spoiler-link-hover-foreground,
+          var(--rush-color-brand-text-hover, #8f3f07)
+        );
       }
 
       &:focus-visible {
