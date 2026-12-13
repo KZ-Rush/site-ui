@@ -362,20 +362,24 @@ application rather than targeting individual components:
 
 ```css
 :root {
-  --rush-color-brand: #f28c28;
-  --rush-color-brand-hover: #e77b12;
-  --rush-color-brand-active: #d96c08;
-  --rush-color-on-brand: #17120a;
-  --rush-color-brand-text: #b45309;
-  --rush-color-brand-text-hover: #8f3f07;
+  --rush-color-brand: #ff4500;
+  --rush-color-brand-hover: #f54100;
+  --rush-color-brand-active: #e83e00;
+  --rush-color-on-brand: #1a0b05;
+  --rush-color-brand-text: #b83200;
+  --rush-color-brand-text-hover: #922800;
+  --rush-color-brand-soft: #fff0eb;
+  --rush-color-brand-soft-hover: #ffe2d8;
 }
 
 [data-rush-theme='dark'] {
-  --rush-color-brand: #ff9a2e;
-  --rush-color-brand-hover: #ffaa4d;
-  --rush-color-brand-active: #e77b12;
-  --rush-color-brand-text: #ffb45a;
-  --rush-color-brand-text-hover: #ffd09b;
+  --rush-color-brand: #ff6a33;
+  --rush-color-brand-hover: #ff7542;
+  --rush-color-brand-active: #ff4500;
+  --rush-color-brand-text: #ff8a66;
+  --rush-color-brand-text-hover: #ffb299;
+  --rush-color-brand-soft: #35140a;
+  --rush-color-brand-soft-hover: #4a1a0c;
 }
 ```
 
