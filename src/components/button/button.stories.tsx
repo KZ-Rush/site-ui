@@ -158,6 +158,66 @@ export const DisabledLinkVariant: Story = {
   },
 };
 
+export const AllVariants: Story = {
+  parameters: {
+    controls: {
+      disable: true,
+    },
+    docs: {
+      source: {
+        code: `<div style={{ display: 'grid', gap: '1rem' }}>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+    <Button>Primary</Button>
+    <Button variant="secondary">Secondary</Button>
+    <Button variant="outline">Outline</Button>
+    <Button variant="ghost">Ghost</Button>
+    <Button variant="link">Link</Button>
+    <Button variant="destructive">Destructive</Button>
+  </div>
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+    <Button disabled>Primary</Button>
+    <Button variant="secondary" disabled>Secondary</Button>
+    <Button variant="outline" disabled>Outline</Button>
+    <Button variant="ghost" disabled>Ghost</Button>
+    <Button variant="link" disabled>Link</Button>
+    <Button variant="destructive" disabled>Destructive</Button>
+  </div>
+</div>`,
+      },
+    },
+  },
+  render: () => (
+    <div style={{ display: 'grid', gap: '1rem' }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <Button>Primary</Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="outline">Outline</Button>
+        <Button variant="ghost">Ghost</Button>
+        <Button variant="link">Link</Button>
+        <Button variant="destructive">Destructive</Button>
+      </div>
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>
+        <Button disabled>Primary</Button>
+        <Button disabled variant="secondary">
+          Secondary
+        </Button>
+        <Button disabled variant="outline">
+          Outline
+        </Button>
+        <Button disabled variant="ghost">
+          Ghost
+        </Button>
+        <Button disabled variant="link">
+          Link
+        </Button>
+        <Button disabled variant="destructive">
+          Destructive
+        </Button>
+      </div>
+    </div>
+  ),
+};
+
 export const ClickInteraction: Story = {
   play: async ({ canvasElement, args }) => {
     const canvas = within(canvasElement);
