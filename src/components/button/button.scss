@@ -61,34 +61,34 @@
    * Variants
    */
   &--variant-default {
-    border-color: var(--rush-button-default-border-color, var(--rush-color-primary, #f28c28));
-    background-color: var(--rush-button-default-background, var(--rush-color-primary, #f28c28));
-    color: var(--rush-button-default-foreground, var(--rush-color-primary-foreground, #17120a));
+    border-color: var(--rush-button-default-border-color, var(--rush-color-primary, #ff4500));
+    background-color: var(--rush-button-default-background, var(--rush-color-primary, #ff4500));
+    color: var(--rush-button-default-foreground, var(--rush-color-primary-foreground, #1a0b05));
     box-shadow: var(--rush-button-shadow, none);
 
     &:hover:not(:disabled, [data-disabled='true']) {
       border-color: var(
         --rush-button-default-hover-border-color,
-        var(--rush-color-primary-hover, #e77b12)
+        var(--rush-color-primary-hover, #f54100)
       );
       background-color: var(
         --rush-button-default-hover-background,
-        var(--rush-color-primary-hover, #e77b12)
+        var(--rush-color-primary-hover, #f54100)
       );
       color: var(
         --rush-button-default-hover-foreground,
-        var(--rush-color-primary-foreground, #17120a)
+        var(--rush-color-primary-foreground, #1a0b05)
       );
     }
 
     &:active:not(:disabled, [data-disabled='true']) {
       border-color: var(
         --rush-button-default-active-border-color,
-        var(--rush-color-primary-active, #d96c08)
+        var(--rush-color-primary-active, #e83e00)
       );
       background-color: var(
         --rush-button-default-active-background,
-        var(--rush-color-primary-active, #d96c08)
+        var(--rush-color-primary-active, #e83e00)
       );
     }
   }
@@ -246,10 +246,10 @@
     border: 0;
     border-radius: 0;
     background-color: transparent;
-    color: var(--rush-button-link-foreground, var(--rush-color-brand-text, #b45309));
+    color: var(--rush-button-link-foreground, var(--rush-color-brand-text, #b83200));
 
     &:hover:not(:disabled, [data-disabled='true']) {
-      color: var(--rush-button-link-hover-foreground, var(--rush-color-brand-text-hover, #8f3f07));
+      color: var(--rush-button-link-hover-foreground, var(--rush-color-brand-text-hover, #922800));
     }
 
     &:disabled,
