@@ -1,0 +1,146 @@
+.vip-page {
+  --rush-action-group-gap: clamp(0.75rem, 2.5vw, 2rem);
+  --rush-link-font-weight: 600;
+  --rush-button-font-weight: 700;
+
+  line-height: 1.5;
+
+  :where(h1, h2, h3, p, dl, dd) {
+    margin: 0;
+  }
+
+  nav,
+  footer {
+    font-size: 0.875rem;
+  }
+
+  nav,
+  &__logo {
+    --rush-link-foreground: var(--rush-color-foreground);
+  }
+
+  &__logo {
+    --rush-link-font-weight: 900;
+
+    font-size: 1.125rem;
+    font-style: italic;
+    letter-spacing: -0.05em;
+
+    &::before {
+      display: inline-block;
+      width: 0.2em;
+      height: 0.75em;
+      margin-inline: 0.15em 0.45em;
+      background: var(--rush-color-brand);
+      box-shadow: 0.3em 0 var(--rush-color-brand);
+      content: '';
+      transform: skew(-20deg);
+    }
+  }
+
+  &__eyebrow {
+    color: var(--rush-color-brand-text);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin-block: 1rem 1.5rem;
+    font-size: clamp(2.75rem, 6.5vw, 5.5rem);
+    font-weight: 850;
+    letter-spacing: -0.065em;
+    line-height: 1;
+
+    em {
+      display: block;
+      color: var(--rush-color-brand-text);
+    }
+  }
+
+  h2 {
+    margin-bottom: 1.5rem;
+    font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+    letter-spacing: -0.045em;
+    line-height: 1.15;
+  }
+
+  h3 {
+    margin-block: 0.5rem;
+    font-size: 1.25rem;
+  }
+
+  p {
+    max-width: 46ch;
+    color: color-mix(in srgb, var(--rush-color-foreground) 70%, var(--rush-color-background));
+    line-height: 1.65;
+  }
+
+  h1 + p {
+    margin-bottom: 2rem;
+    font-size: 1.125rem;
+  }
+
+  &__pass {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  &__stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    text-align: center;
+
+    > div {
+      display: flex;
+      flex-direction: column-reverse;
+    }
+
+    > div + div {
+      border-inline-start: 1px solid var(--rush-color-border);
+    }
+
+    dt {
+      font-size: 0.875rem;
+    }
+
+    dd {
+      font-size: clamp(1.25rem, 4vw, 2.5rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+    }
+  }
+
+  &__perks {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 2rem;
+
+    > div {
+      padding-top: 1rem;
+      border-top: 1px solid var(--rush-color-border);
+    }
+  }
+
+  &__offer {
+    --rush-landing-muted-background: var(--rush-color-brand-soft);
+
+    position: relative;
+    text-align: center;
+
+    h2 {
+      margin-bottom: 0.5rem;
+    }
+
+    p {
+      margin: 0 auto 1.5rem;
+    }
+  }
+
+  details + details {
+    margin-top: 0.75rem;
+  }
+}

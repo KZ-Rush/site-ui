@@ -1,0 +1,95 @@
+.rush-landing-layout {
+  display: flex;
+  min-height: 100dvh;
+  flex-direction: column;
+  background-color: var(--rush-color-background);
+  color: var(--rush-color-foreground);
+  font-family: var(--rush-font-sans);
+
+  > main {
+    flex: 1;
+  }
+
+  &__inner {
+    max-width: var(--rush-landing-container-width);
+    margin-inline: auto;
+  }
+
+  &__header,
+  &__footer,
+  &__section {
+    padding-inline: var(--rush-landing-gutter);
+  }
+
+  &__header {
+    padding-block: var(--rush-landing-header-padding, 1rem);
+    border-bottom: 1px solid var(--rush-color-border);
+    background-color: var(--rush-color-background);
+
+    &[data-sticky] {
+      position: sticky;
+      z-index: var(--rush-landing-header-z-index, 10);
+      top: 0;
+    }
+  }
+
+  &__footer {
+    padding-block: var(--rush-landing-footer-padding, 2rem);
+    border-top: 1px solid var(--rush-color-border);
+  }
+
+  &__section {
+    padding-block: var(--rush-landing-section-padding);
+    scroll-margin-block-start: var(
+      --rush-landing-anchor-offset,
+      var(--rush-landing-header-height, 0)
+    );
+
+    &[data-variant='muted'] {
+      background-color: var(--rush-landing-muted-background, var(--rush-color-muted));
+    }
+
+    &[data-spacing='compact'] {
+      padding-block: var(--rush-landing-compact-padding, clamp(1.5rem, 3vw, 2.5rem));
+    }
+
+    &[data-spacing='spacious'] {
+      padding-block: var(--rush-landing-spacious-padding, clamp(3.5rem, 8vw, 8rem));
+    }
+
+    &[data-content-width='sm'] > .rush-landing-layout__inner {
+      max-width: var(--rush-landing-sm-width, 42rem);
+    }
+
+    &[data-content-width='md'] > .rush-landing-layout__inner {
+      max-width: var(--rush-landing-md-width, 56rem);
+    }
+
+    &[data-content-width='full'] > .rush-landing-layout__inner {
+      max-width: none;
+    }
+  }
+
+  &__hero > &__inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--rush-landing-hero-gap, clamp(2rem, 5vw, 5rem));
+  }
+
+  &__hero[data-layout='split'] > &__inner {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  }
+
+  &__hero[data-layout='centered'] > &__inner > &__copy {
+    max-width: var(--rush-landing-hero-copy-width, 48rem);
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  &__media > :where(img, video, svg) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+}
