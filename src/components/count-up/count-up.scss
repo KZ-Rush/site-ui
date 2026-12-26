@@ -1,0 +1,17 @@
+.rush-count-up {
+  position: relative;
+  display: inline-block;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+
+  &__animated {
+    position: absolute;
+    inset-inline-end: 0;
+    user-select: none;
+  }
+
+  // Reserve the final width and expose only the final value to screen readers.
+  &__animated + &__final {
+    opacity: 0;
+  }
+}

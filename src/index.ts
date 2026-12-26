@@ -77,11 +77,19 @@ export {
   type CardTitleProps,
 } from './components/card';
 
+export {
+  CelebrationBurst,
+  type CelebrationBurstProps,
+  type CelebrationBurstVariant,
+} from './components/celebration-burst';
+
 export { Checkbox, type CheckboxProps } from './components/checkbox';
 
 export { ConfirmDialog, type ConfirmDialogProps } from './components/confirm-dialog';
 
 export { CopyButton, type CopyButtonProps, type CopyButtonStatus } from './components/copy-button';
+
+export { CountUp, type CountUpProps } from './components/count-up';
 
 export {
   COUNTRY_FLAG_CODES,
@@ -222,6 +230,8 @@ export {
 export { Progress, type ProgressProps } from './components/progress';
 
 export { Result, type ResultProps, type ResultStatus } from './components/result';
+
+export { Reveal, type RevealProps, type RevealVariant } from './components/reveal';
 
 export { Select, type SelectProps, type SelectSize } from './components/select';
 
