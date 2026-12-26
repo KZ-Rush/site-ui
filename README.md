@@ -144,6 +144,63 @@ import { CountryFlag } from '@kz-rush/site-ui';
 
 ## Layout examples
 
+### Landing layout
+
+Use `LandingLayout` for public pages with a header, a native `main` element, full-width
+sections and a footer. The hero centers its content by default. Pass `media` to place a
+visual beside the copy on wide screens and below it on narrow screens.
+
+```tsx
+import {
+  ActionGroup,
+  LandingLayout,
+  LandingLayoutFooter,
+  LandingLayoutHeader,
+  LandingLayoutHero,
+  LandingLayoutSection,
+  Link,
+  Reveal,
+} from '@kz-rush/site-ui';
+
+export function VipPage() {
+  return (
+    <LandingLayout>
+      <LandingLayoutHeader sticky>
+        <ActionGroup justify="between">
+          <strong>KZ-Rush</strong>
+          <Link href="#perks">VIP perks</Link>
+        </ActionGroup>
+      </LandingLayoutHeader>
+      <main>
+        <LandingLayoutHero id="top" media={<img src="/vip-pass.svg" alt="" />}>
+          <Reveal>
+            <h1>KZ-Rush VIP</h1>
+            <p>Support the servers you play on.</p>
+          </Reveal>
+        </LandingLayoutHero>
+        <LandingLayoutSection id="perks" variant="muted" contentWidth="sm">
+          <h2>VIP perks</h2>
+          <p>Get a reserved slot and nominate the next map.</p>
+        </LandingLayoutSection>
+      </main>
+      <LandingLayoutFooter>
+        <Link href="#top">Back to top</Link>
+      </LandingLayoutFooter>
+    </LandingLayout>
+  );
+}
+```
+
+Both heroes and sections accept `contentWidth` (`sm`, `md`, `lg`, `full`), `spacing`
+(`compact`, `default`, `spacious`) and `variant` (`default`, `muted`). The default width is
+`lg`. Heroes use spacious padding and sections use default padding. A sticky header
+automatically offsets section anchors. Override `--rush-landing-anchor-offset` if you
+also have a fixed toolbar. Use `--rush-landing-container-width` and `--rush-landing-gutter`
+to adjust the shared width and side padding.
+
+See **Layouts → LandingLayout → VIP membership** in Storybook for a complete example
+with animated counters, FAQs and a simulated purchase.
+
 ### Standalone layout
 
 Use `StandaloneLayout` for focused pages such as authentication, error, and maintenance screens.
@@ -349,6 +406,7 @@ export function WorkspacePage() {
 - RushToastContainer and showToast
 - BlogLayout
 - DashboardLayout, DashboardSidebarToggle, and DashboardMobileSidebarToggle
+- LandingLayout, LandingLayoutHeader, LandingLayoutHero, LandingLayoutSection, and LandingLayoutFooter
 - StandaloneLayout, StandaloneLayoutHeader, StandaloneLayoutContent, and StandaloneLayoutFooter
 - WorkspaceLayout, WorkspaceAsideToggle, WorkspaceSidebarToggle, WorkspaceMobileAsideToggle, and WorkspaceMobileSidebarToggle
 

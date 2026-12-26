@@ -150,6 +150,9 @@
   --rush-blog-body-padding: 2rem 1.5rem;
   --rush-blog-mobile-body-padding: 1.5rem 1rem;
   --rush-blog-sticky-offset: 1.5rem;
+  --rush-landing-container-width: 72rem;
+  --rush-landing-gutter: clamp(1rem, 5vw, 4rem);
+  --rush-landing-section-padding: clamp(2.5rem, 6vw, 5rem);
   --rush-data-table-selection-column-width: 3rem;
   --rush-drawer-width: 20rem;
   --rush-drawer-z-index: 50;
