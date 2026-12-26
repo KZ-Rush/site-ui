@@ -1,0 +1,39 @@
+.reveal-story {
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+  padding: 1rem;
+  font-family: var(--rush-font-sans);
+
+  &__cards,
+  &__scroll {
+    display: grid;
+    width: 100%;
+    min-width: 0;
+    gap: 1rem;
+  }
+
+  &__cards {
+    max-width: 58rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+  }
+
+  &__label {
+    display: block;
+    margin-bottom: 0.875rem;
+    color: var(--rush-color-muted-foreground);
+    text-align: center;
+  }
+
+  &__comparison {
+    row-gap: 2rem;
+    padding-bottom: 1.25rem;
+  }
+
+  &__scroll {
+    max-width: 28rem;
+    max-height: 10rem;
+    padding: 0.25rem;
+    overflow-y: auto;
+  }
+}
