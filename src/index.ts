@@ -348,6 +348,22 @@ export {
 } from './layouts/dashboard-layout';
 
 export {
+  LandingLayout,
+  LandingLayoutFooter,
+  LandingLayoutHeader,
+  LandingLayoutHero,
+  LandingLayoutSection,
+  type LandingLayoutContentWidth,
+  type LandingLayoutFooterProps,
+  type LandingLayoutHeaderProps,
+  type LandingLayoutHeroProps,
+  type LandingLayoutProps,
+  type LandingLayoutSectionProps,
+  type LandingLayoutSpacing,
+  type LandingLayoutVariant,
+} from './layouts/landing-layout';
+
+export {
   StandaloneLayout,
   StandaloneLayoutContent,
   StandaloneLayoutFooter,
