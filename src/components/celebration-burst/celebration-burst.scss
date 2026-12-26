@@ -1,0 +1,188 @@
+.rush-celebration-burst {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::before,
+  &__particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    opacity: 0;
+    translate: -50% -50%;
+  }
+
+  &--burst::before {
+    width: 3.5rem;
+    height: 3.5rem;
+    border: 2px solid var(--rush-celebration-color, var(--rush-color-brand, #ff4500));
+    border-radius: 50%;
+    animation: rush-celebration-ring 750ms ease-out;
+    content: '';
+  }
+
+  &__particle {
+    --rush-burst-distance: var(--rush-celebration-radius, 7rem);
+
+    color: var(--rush-celebration-color, var(--rush-color-brand, #ff4500));
+
+    &:nth-child(2n) {
+      color: var(--rush-celebration-accent, var(--rush-color-brand-text, #b83200));
+    }
+
+    &:nth-child(4n) {
+      color: var(--rush-celebration-highlight, var(--rush-color-warning, #f59e0b));
+    }
+  }
+
+  &--burst &__particle {
+    width: 0.375rem;
+    height: 0.625rem;
+    border-radius: 2px;
+    background-color: currentcolor;
+    animation: rush-celebration-particle 950ms cubic-bezier(0.15, 0.7, 0.35, 1);
+
+    &:nth-child(2n) {
+      height: 0.375rem;
+      border-radius: 50%;
+    }
+  }
+
+  &--confetti &__particle {
+    // A full-height track lets translateY follow the container's actual height.
+    top: 0;
+    width: 0.4375rem;
+    height: 100%;
+    translate: -50% 0;
+    animation-name: rush-celebration-fall;
+    animation-timing-function: linear;
+
+    &::before {
+      display: block;
+      width: 100%;
+      height: 0.875rem;
+      border-radius: 1px;
+      background-color: currentcolor;
+      animation-name: rush-celebration-tumble;
+      animation-duration: inherit;
+      animation-timing-function: linear;
+      animation-delay: inherit;
+      content: '';
+    }
+
+    &:nth-child(2n)::before {
+      animation-direction: reverse;
+    }
+  }
+
+  &--sparkles &__particle {
+    width: 1.125rem;
+    height: 1.125rem;
+    background-color: currentcolor;
+    clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    translate: calc(-50% + var(--rush-burst-distance) * var(--rush-burst-x))
+      calc(-50% + var(--rush-burst-distance) * var(--rush-burst-y));
+    animation: rush-celebration-twinkle 700ms ease-in-out;
+
+    &:nth-child(2n) {
+      width: 0.75rem;
+      height: 0.75rem;
+      animation-delay: 240ms;
+    }
+
+    &:nth-child(3n) {
+      animation-delay: 480ms;
+    }
+
+    &:nth-child(5n) {
+      animation-delay: 120ms;
+    }
+  }
+}
+
+@keyframes rush-celebration-fall {
+  0% {
+    opacity: 1;
+    transform: translateY(-1rem);
+  }
+
+  35% {
+    transform: translate(0.75rem, 26%);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate(-0.75rem, 70%);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+}
+
+@keyframes rush-celebration-tumble {
+  from {
+    transform: rotate(0turn) rotateX(0turn);
+  }
+
+  to {
+    transform: rotate(1.5turn) rotateX(2turn);
+  }
+}
+
+@keyframes rush-celebration-twinkle {
+  0% {
+    opacity: 0;
+    transform: rotate(-45deg) scale(0);
+  }
+
+  40% {
+    opacity: 1;
+    transform: rotate(0deg) scale(1.2);
+  }
+
+  100% {
+    opacity: 0;
+    transform: rotate(45deg) scale(0);
+  }
+}
+
+@keyframes rush-celebration-ring {
+  from {
+    opacity: 0.6;
+    scale: 0.65;
+  }
+
+  to {
+    opacity: 0;
+    scale: 2.75;
+  }
+}
+
+@keyframes rush-celebration-particle {
+  0% {
+    opacity: 1;
+    transform: rotate(var(--rush-burst-angle)) scale(0.65);
+  }
+
+  45% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(
+        calc(var(--rush-burst-distance) * var(--rush-burst-x)),
+        calc(var(--rush-burst-distance) * var(--rush-burst-y))
+      )
+      rotate(calc(var(--rush-burst-angle) + 0.5turn)) scale(0.75);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rush-celebration-burst {
+    display: none;
+  }
+}

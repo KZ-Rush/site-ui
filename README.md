@@ -307,9 +307,11 @@ export function WorkspacePage() {
 - Breadcrumbs, BreadcrumbItem
 - Button
 - Card, CardHeader, CardTitle, CardDescription, CardContent, CardFooter
+- CelebrationBurst
 - Checkbox
 - ConfirmDialog
 - CopyButton
+- CountUp
 - CountryFlag
 - DataList, DataListItem, DataListTerm, DataListValue
 - DataTable, DataTableColumnVisibility, DataTableToolbar
@@ -330,6 +332,7 @@ export function WorkspacePage() {
 - Popover, PopoverTrigger, PopoverContent, PopoverClose
 - Progress
 - Result
+- Reveal
 - Select
 - SearchableSelect
 - Separator
@@ -348,6 +351,76 @@ export function WorkspacePage() {
 - DashboardLayout, DashboardSidebarToggle, and DashboardMobileSidebarToggle
 - StandaloneLayout, StandaloneLayoutHeader, StandaloneLayoutContent, and StandaloneLayoutFooter
 - WorkspaceLayout, WorkspaceAsideToggle, WorkspaceSidebarToggle, WorkspaceMobileAsideToggle, and WorkspaceMobileSidebarToggle
+
+## Effects
+
+Use `Reveal` to animate a section or card the first time it enters the viewport. Choose
+`fade`, `fade-up`, or `scale` and give adjacent items small delays in milliseconds to stagger them.
+Keyboard focus immediately reveals the content. Server-rendered content stays readable
+without JavaScript. Both `Reveal` and `CountUp` skip motion when the visitor prefers reduced
+motion or the browser lacks `IntersectionObserver`.
+
+```tsx
+import { Reveal } from '@kz-rush/site-ui';
+
+export function LandingFeatures() {
+  return (
+    <section aria-label="Features">
+      <Reveal variant="fade-up">
+        <h2>Find your next challenge</h2>
+      </Reveal>
+      <Reveal variant="fade-up" delay={100}>
+        <p>Browse maps by difficulty and track your best runs.</p>
+      </Reveal>
+    </section>
+  );
+}
+```
+
+Use `CountUp` for landing-page statistics. It counts from `from` (default 0) to `value`
+when it first comes into view. Set `duration` in milliseconds and use `locale` and
+`formatOptions` for number formatting. Screen readers receive the final value.
+
+```tsx
+import { CountUp, Statistic } from '@kz-rush/site-ui';
+
+export function RunStats() {
+  return (
+    <Statistic
+      title="Completed runs"
+      value={12854}
+      formatter={(value) => <CountUp value={Number(value)} duration={1200} locale="en-US" />}
+    />
+  );
+}
+```
+
+Use `CelebrationBurst` inside a positioned container. Set its trigger to a purchase ID after
+the app confirms the purchase with the server. An undefined trigger leaves it idle, and a
+new ID plays it again. Choose `burst` (the default) for an expanding ring and radial particles,
+`confetti` for falling ribbons, or `sparkles` for twinkling stars. Keep the confirmation text
+visible so the outcome is clear with reduced motion.
+
+```tsx
+import { CelebrationBurst, Result } from '@kz-rush/site-ui';
+
+export function VipConfirmation({ purchaseId }: { purchaseId?: string }) {
+  return (
+    <div style={{ position: 'relative', padding: '2rem' }}>
+      <div role="status">
+        {purchaseId !== undefined && (
+          <Result
+            status="success"
+            title="VIP activated"
+            description="Your VIP perks are ready to use."
+          />
+        )}
+      </div>
+      <CelebrationBurst variant="confetti" trigger={purchaseId} />
+    </div>
+  );
+}
+```
 
 ## Styling
 
