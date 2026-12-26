@@ -449,6 +449,8 @@ Please report suspected vulnerabilities privately as described in [`SECURITY.md`
 
 This project uses AI-assisted development tools for tasks such as implementation, refactoring, documentation, testing, and code review. AI-generated or AI-suggested changes are reviewed and validated before they are accepted. The maintainers remain responsible for the code, releases, security decisions, and licensing compliance.
 
+Repository guidance for coding agents lives in [`AGENTS.md`](AGENTS.md). Claude Code imports the same guidance through `CLAUDE.md`.
+
 ## Peer dependencies
 
 - `react` `^19.0.0`
